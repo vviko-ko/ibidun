@@ -1,9 +1,11 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useCurrency } from '../context/CurrencyContext';
 
 export default function NewArrivals() {
     const sectionRef = useRef<HTMLElement>(null);
+    const { formatPrice } = useCurrency();
 
     useEffect(() => {
         const observer = new IntersectionObserver((entries) => {
@@ -47,7 +49,7 @@ export default function NewArrivals() {
                     </div>
                     <p className="product-type">Sewn · Ankara</p>
                     <h3 className="product-name">Ìyàwó Blazer Set</h3>
-                    <p className="product-price"><span className="currency">₦</span><span>185,000</span></p>
+                    <p className="product-price"><span className="currency">{formatPrice(185000).symbol}</span><span>{formatPrice(185000).value}</span></p>
                 </div>
 
                 {/* Card 2 */}
@@ -69,7 +71,7 @@ export default function NewArrivals() {
                     </div>
                     <p className="product-type">Handmade · Crochet</p>
                     <h3 className="product-name">Àṣà Co-ord Set</h3>
-                    <p className="product-price"><span className="currency">₦</span><span>95,000</span></p>
+                    <p className="product-price"><span className="currency">{formatPrice(95000).symbol}</span><span>{formatPrice(95000).value}</span></p>
                 </div>
 
                 {/* Card 3 */}
@@ -89,7 +91,7 @@ export default function NewArrivals() {
                     </div>
                     <p className="product-type">Corporate · Sewn</p>
                     <h3 className="product-name">Ọláolú Power Suit</h3>
-                    <p className="product-price"><span className="currency">₦</span><span>240,000</span></p>
+                    <p className="product-price"><span className="currency">{formatPrice(240000).symbol}</span><span>{formatPrice(240000).value}</span></p>
                 </div>
 
                 {/* Card 4 */}
@@ -109,7 +111,7 @@ export default function NewArrivals() {
                     </div>
                     <p className="product-type">Handmade · Knit</p>
                     <h3 className="product-name">Ìmọ̀lẹ̀ Knit Dress</h3>
-                    <p className="product-price"><span className="currency">₦</span><span>78,000</span></p>
+                    <p className="product-price"><span className="currency">{formatPrice(78000).symbol}</span><span>{formatPrice(78000).value}</span></p>
                 </div>
             </div>
         </section>

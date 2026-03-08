@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useCurrency } from '../context/CurrencyContext';
 
 export default function Footer() {
-    const [currency, setCurrency] = useState('NGN');
+    const { currency, setCurrency } = useCurrency();
     const [size, setSize] = useState('UK');
 
     return (

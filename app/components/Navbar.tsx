@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useCurrency } from '../context/CurrencyContext';
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
-    const [currency, setCurrency] = useState('NGN');
+    const { currency, setCurrency } = useCurrency();
     const [size, setSize] = useState('UK');
 
     useEffect(() => {

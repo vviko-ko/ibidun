@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: "Nigerian Luxury Fashion",
 };
 
+import { CurrencyProvider } from "./context/CurrencyContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,7 +31,9 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${jost.variable} antialiased`}
       >
-        {children}
+        <CurrencyProvider>
+          {children}
+        </CurrencyProvider>
       </body>
     </html>
   );
